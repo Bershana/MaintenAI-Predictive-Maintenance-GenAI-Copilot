@@ -2,7 +2,7 @@
 
 An end-to-end applied Machine Learning, Anomaly Detection, Retrieval-Augmented Generation (RAG), and Generative AI engineering decision-support application built for industrial predictive maintenance.
 
-> **Important Scope & Disclaimer:** MaintenAI is a two-day MVP portfolio application built on the **synthetic** AI4I 2020 benchmark dataset and **illustrative/synthetic** maintenance reference documents. It is intended solely to assist human maintenance engineers with investigation prioritization and documentation lookup—it does **not** autonomously diagnose or repair equipment and is **not** deployed for production industrial use.
+> **Important Scope & Disclaimer:** MaintenAI is an application built on the **synthetic** AI4I 2020 benchmark dataset and **illustrative/synthetic** maintenance reference documents. It is intended solely to assist human maintenance engineers with investigation prioritization and documentation lookup—it does **not** autonomously diagnose or repair equipment and is **not** deployed for production industrial use.
 
 ---
 
