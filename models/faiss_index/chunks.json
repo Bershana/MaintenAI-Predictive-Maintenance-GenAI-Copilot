@@ -1,0 +1,158 @@
+{
+  "embedding_model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "chunks": [
+    {
+      "chunk_id": "illustrative_milling_maintenance_manual.txt::c1",
+      "source": "illustrative_milling_maintenance_manual.txt",
+      "file_type": "txt",
+      "section": "Document Preamble & Disclaimer",
+      "page": null,
+      "is_illustrative": true,
+      "text": "================================================================================\nILLUSTRATIVE / SYNTHETIC MAINTENANCE REFERENCE DOCUMENT\nDISCLAIMER: This document is synthetic and created solely for educational and\nportfolio demonstration purposes with the AI4I 2020 synthetic dataset. It is NOT\nmanufacturer-approved equipment documentation and must NOT be used to authorize\nactual industrial maintenance or repair actions.\n================================================================================"
+    },
+    {
+      "chunk_id": "illustrative_milling_maintenance_manual.txt::c2",
+      "source": "illustrative_milling_maintenance_manual.txt",
+      "file_type": "txt",
+      "section": "Section 1: Scope and Intended Use",
+      "page": null,
+      "is_illustrative": true,
+      "text": "Section 1: Scope and Intended Use\nThis illustrative guide outlines general inspection concepts for industrial\nmilling and rotating equipment monitored via air temperature, process\ntemperature, rotational speed (RPM), torque (Nm), and cutting tool wear (min).\nAll model risk predictions and anomaly alerts require verification by a\nqualified maintenance engineer before taking physical equipment out of service."
+    },
+    {
+      "chunk_id": "illustrative_milling_maintenance_manual.txt::c3",
+      "source": "illustrative_milling_maintenance_manual.txt",
+      "file_type": "txt",
+      "section": "Section 2: Thermal Stress and Heat Dissipation Inspection",
+      "page": null,
+      "is_illustrative": true,
+      "text": "Section 2: Thermal Stress and Heat Dissipation Inspection\nElevated air temperature combined with a compressed temperature differential\n(Process temperature minus Air temperature dropping below typical operating\nmargins, e.g., under ~8.6 K in synthetic milling profiles) can indicate reduced\nheat dissipation efficiency.\nSuggested engineer inspection checks:\n- Verify enclosure ventilation fans, cooling air intake filters, and heat-sink\n  airflow paths for dust or obstruction.\n- Inspect coolant flow rate, coolant nozzle alignment, and fluid temperature.\n- Confirm ambient shop-floor HVAC or"
+    },
+    {
+      "chunk_id": "illustrative_milling_maintenance_manual.txt::c4",
+      "source": "illustrative_milling_maintenance_manual.txt",
+      "file_type": "txt",
+      "section": "Section 2: Thermal Stress and Heat Dissipation Inspection",
+      "page": null,
+      "is_illustrative": true,
+      "text": "ant flow rate, coolant nozzle alignment, and fluid temperature.\n- Confirm ambient shop-floor HVAC or enclosure cooling is operating within\n  normal thermal limits before attributing risk to process overload.\n- Cross-check whether temperature sensors are properly seated and calibrated."
+    },
+    {
+      "chunk_id": "illustrative_milling_maintenance_manual.txt::c5",
+      "source": "illustrative_milling_maintenance_manual.txt",
+      "file_type": "txt",
+      "section": "Section 3: Rotational Speed, Torque, and Power Overload Checks",
+      "page": null,
+      "is_illustrative": true,
+      "text": "Section 3: Rotational Speed, Torque, and Power Overload Checks\nHigh mechanical shaft power (torque multiplied by angular velocity) or sustained\nhigh torque at reduced rotational speed places elevated mechanical stress on\nspindle bearings, couplings, and drive motors.\nSuggested engineer inspection checks:\n- Inspect spindle drive belts, couplings, and gearbox lubrication for wear or\n  slippage when high torque coincides with low RPM.\n- Verify feed rate, depth of cut, and material hardness match the current CNC\n  or machining program setup.\n- Check motor current draw and drive inverter logs for"
+    },
+    {
+      "chunk_id": "illustrative_milling_maintenance_manual.txt::c6",
+      "source": "illustrative_milling_maintenance_manual.txt",
+      "file_type": "txt",
+      "section": "Section 3: Rotational Speed, Torque, and Power Overload Checks",
+      "page": null,
+      "is_illustrative": true,
+      "text": "the current CNC\n  or machining program setup.\n- Check motor current draw and drive inverter logs for overcurrent warnings or\n  torque-limiting events.\n- Listen and inspect for abnormal spindle vibration or bearing noise during\n  loaded operation."
+    },
+    {
+      "chunk_id": "illustrative_milling_maintenance_manual.txt::c7",
+      "source": "illustrative_milling_maintenance_manual.txt",
+      "file_type": "txt",
+      "section": "Section 4: Cutting Tool Wear and Overstrain Inspection",
+      "page": null,
+      "is_illustrative": true,
+      "text": "Section 4: Cutting Tool Wear and Overstrain Inspection\nExtended cumulative tool wear (for example, sustained operation approaching or\nexceeding 180-220 minutes depending on machine duty cycle and torque load)\nincreases cutting resistance and raises the risk of tool breakage or surface\nquality defects. High tool wear paired with elevated torque creates combined\noverstrain stress.\nSuggested engineer inspection checks:\n- Visually inspect cutting edges for flank wear, chipping, built-up edge, or\n  thermal discoloration under lockout/tagout (LOTO) safety procedures.\n- Measure tool runout and"
+    },
+    {
+      "chunk_id": "illustrative_milling_maintenance_manual.txt::c8",
+      "source": "illustrative_milling_maintenance_manual.txt",
+      "file_type": "txt",
+      "section": "Section 4: Cutting Tool Wear and Overstrain Inspection",
+      "page": null,
+      "is_illustrative": true,
+      "text": "or\n  thermal discoloration under lockout/tagout (LOTO) safety procedures.\n- Measure tool runout and verify tool-holder clamping integrity.\n- Compare cumulative tool wear minutes against site-specific tool-change\n  intervals and replace worn inserts if confirmed upon physical inspection.\n- Review recent part dimensional tolerances for chatter or finish degradation."
+    },
+    {
+      "chunk_id": "illustrative_milling_maintenance_manual.txt::c9",
+      "source": "illustrative_milling_maintenance_manual.txt",
+      "file_type": "txt",
+      "section": "Section 5: Machine Quality Variants (Type L, M, H)",
+      "page": null,
+      "is_illustrative": true,
+      "text": "Section 5: Machine Quality Variants (Type L, M, H)\nIn the AI4I 2020 synthetic profile, machines are categorized into Low (L),\nMedium (M), and High (H) quality variants reflecting differing design margins\nand operating duty profiles.\nSuggested engineer inspection checks:\n- Prioritize inspection of Type L units when multiple machines share similar\n  torque and tool-wear readings, as historical synthetic failure rates are\n  higher in lower-tier duty variants.\n- Never skip inspection of Type M or Type H units solely due to quality tier\n  when predicted risk probability or multi-sensor anomaly"
+    },
+    {
+      "chunk_id": "illustrative_milling_maintenance_manual.txt::c10",
+      "source": "illustrative_milling_maintenance_manual.txt",
+      "file_type": "txt",
+      "section": "Section 5: Machine Quality Variants (Type L, M, H)",
+      "page": null,
+      "is_illustrative": true,
+      "text": "or Type H units solely due to quality tier\n  when predicted risk probability or multi-sensor anomaly scores are elevated."
+    },
+    {
+      "chunk_id": "illustrative_milling_maintenance_manual.txt::c11",
+      "source": "illustrative_milling_maintenance_manual.txt",
+      "file_type": "txt",
+      "section": "Section 6: Interpreting ML Risk Estimates vs. Anomaly Flags",
+      "page": null,
+      "is_illustrative": true,
+      "text": "Section 6: Interpreting ML Risk Estimates vs. Anomaly Flags\nAn ML failure-risk probability is a statistical estimate learned from historical\nsensor patterns, while an Isolation Forest anomaly score measures how unusual a\ncombination of sensor readings is relative to normal historical operation.\nSuggested engineer triage guidance:\n- High ML risk + Anomaly flag: Highest investigation priority; verify sensors,\n  inspect thermal/torque/tool-wear conditions, and review recent process changes.\n- High ML risk without Anomaly flag: Readings may remain within normal single-\n  feature bounds while"
+    },
+    {
+      "chunk_id": "illustrative_milling_maintenance_manual.txt::c12",
+      "source": "illustrative_milling_maintenance_manual.txt",
+      "file_type": "txt",
+      "section": "Section 6: Interpreting ML Risk Estimates vs. Anomaly Flags",
+      "page": null,
+      "is_illustrative": true,
+      "text": "High ML risk without Anomaly flag: Readings may remain within normal single-\n  feature bounds while matching known failure combinations (e.g., high wear +\n  moderate-high torque). Schedule targeted inspection.\n- Anomaly flag with Low ML risk: Unusual operating regime (e.g., atypical RPM or\n  ambient shift) that does NOT confirm failure. Verify sensor calibration and\n  process setup rather than assuming imminent breakdown."
+    },
+    {
+      "chunk_id": "illustrative_sensor_triage_checklist.txt::c1",
+      "source": "illustrative_sensor_triage_checklist.txt",
+      "file_type": "txt",
+      "section": "Document Preamble & Disclaimer",
+      "page": null,
+      "is_illustrative": true,
+      "text": "================================================================================\nILLUSTRATIVE / SYNTHETIC SENSOR TRIAGE & INVESTIGATION CHECKLIST\nDISCLAIMER: Synthetic reference checklist for the MaintenAI demonstration.\nNot an OEM or manufacturer-certified procedure.\n================================================================================"
+    },
+    {
+      "chunk_id": "illustrative_sensor_triage_checklist.txt::c2",
+      "source": "illustrative_sensor_triage_checklist.txt",
+      "file_type": "txt",
+      "section": "Section 1: Pre-Inspection Safety and Verification",
+      "page": null,
+      "is_illustrative": true,
+      "text": "Section 1: Pre-Inspection Safety and Verification\nBefore performing physical inspection on any flagged milling machine:\n- Follow plant Lockout/Tagout (LOTO) and personal protective equipment rules.\n- Confirm machine identifier (Product ID / UDI) and current operating shift log.\n- Verify live PLC/SCADA sensor readouts match the logged telemetry values to\n  rule out transient telemetry dropouts or miscalibrated probes."
+    },
+    {
+      "chunk_id": "illustrative_sensor_triage_checklist.txt::c3",
+      "source": "illustrative_sensor_triage_checklist.txt",
+      "file_type": "txt",
+      "section": "Section 2: Prioritizing Investigation Queues",
+      "page": null,
+      "is_illustrative": true,
+      "text": "Section 2: Prioritizing Investigation Queues\nWhen multiple machines are flagged during a shift, engineers should rank triage\nusing both predicted failure probability and operational impact:\n- Tier 1 (Immediate Triage): Machines exceeding the high-risk operating threshold\n  with multiple elevated physical stress indicators (e.g., high torque-wear\n  product or low thermal gradient) and/or concurrent anomaly flags.\n- Tier 2 (Scheduled Shift Check): Medium-risk machines or isolated anomaly\n  flags showing unusual operating combinations without high failure probability.\n- Tier 3 (Routine"
+    },
+    {
+      "chunk_id": "illustrative_sensor_triage_checklist.txt::c4",
+      "source": "illustrative_sensor_triage_checklist.txt",
+      "file_type": "txt",
+      "section": "Section 2: Prioritizing Investigation Queues",
+      "page": null,
+      "is_illustrative": true,
+      "text": "y\n  flags showing unusual operating combinations without high failure probability.\n- Tier 3 (Routine Monitoring): Low-risk, non-anomalous machines continuing under\n  standard preventive maintenance schedules."
+    },
+    {
+      "chunk_id": "illustrative_sensor_triage_checklist.txt::c5",
+      "source": "illustrative_sensor_triage_checklist.txt",
+      "file_type": "txt",
+      "section": "Section 3: Documentation of Findings",
+      "page": null,
+      "is_illustrative": true,
+      "text": "Section 3: Documentation of Findings\nRecord all physical inspection outcomes\u2014whether a fault was confirmed, a sensor\nwas recalibrated, or no defect was found\u2014in the CMMS work order log. Recording\nfalse-alarm outcomes helps future model recalibration and threshold tuning."
+    }
+  ]
+}
