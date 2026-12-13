@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables and secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Artifacts / temporary / caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated model binaries & FAISS index (optional to track or regenerate)
+models/*.joblib
+models/faiss_index/
+data/processed/

@@ -1,0 +1,80 @@
+================================================================================
+ILLUSTRATIVE / SYNTHETIC MAINTENANCE REFERENCE DOCUMENT
+DISCLAIMER: This document is synthetic and created solely for educational and
+portfolio demonstration purposes with the AI4I 2020 synthetic dataset. It is NOT
+manufacturer-approved equipment documentation and must NOT be used to authorize
+actual industrial maintenance or repair actions.
+================================================================================
+
+Section 1: Scope and Intended Use
+This illustrative guide outlines general inspection concepts for industrial
+milling and rotating equipment monitored via air temperature, process
+temperature, rotational speed (RPM), torque (Nm), and cutting tool wear (min).
+All model risk predictions and anomaly alerts require verification by a
+qualified maintenance engineer before taking physical equipment out of service.
+
+Section 2: Thermal Stress and Heat Dissipation Inspection
+Elevated air temperature combined with a compressed temperature differential
+(Process temperature minus Air temperature dropping below typical operating
+margins, e.g., under ~8.6 K in synthetic milling profiles) can indicate reduced
+heat dissipation efficiency.
+Suggested engineer inspection checks:
+- Verify enclosure ventilation fans, cooling air intake filters, and heat-sink
+  airflow paths for dust or obstruction.
+- Inspect coolant flow rate, coolant nozzle alignment, and fluid temperature.
+- Confirm ambient shop-floor HVAC or enclosure cooling is operating within
+  normal thermal limits before attributing risk to process overload.
+- Cross-check whether temperature sensors are properly seated and calibrated.
+
+Section 3: Rotational Speed, Torque, and Power Overload Checks
+High mechanical shaft power (torque multiplied by angular velocity) or sustained
+high torque at reduced rotational speed places elevated mechanical stress on
+spindle bearings, couplings, and drive motors.
+Suggested engineer inspection checks:
+- Inspect spindle drive belts, couplings, and gearbox lubrication for wear or
+  slippage when high torque coincides with low RPM.
+- Verify feed rate, depth of cut, and material hardness match the current CNC
+  or machining program setup.
+- Check motor current draw and drive inverter logs for overcurrent warnings or
+  torque-limiting events.
+- Listen and inspect for abnormal spindle vibration or bearing noise during
+  loaded operation.
+
+Section 4: Cutting Tool Wear and Overstrain Inspection
+Extended cumulative tool wear (for example, sustained operation approaching or
+exceeding 180-220 minutes depending on machine duty cycle and torque load)
+increases cutting resistance and raises the risk of tool breakage or surface
+quality defects. High tool wear paired with elevated torque creates combined
+overstrain stress.
+Suggested engineer inspection checks:
+- Visually inspect cutting edges for flank wear, chipping, built-up edge, or
+  thermal discoloration under lockout/tagout (LOTO) safety procedures.
+- Measure tool runout and verify tool-holder clamping integrity.
+- Compare cumulative tool wear minutes against site-specific tool-change
+  intervals and replace worn inserts if confirmed upon physical inspection.
+- Review recent part dimensional tolerances for chatter or finish degradation.
+
+Section 5: Machine Quality Variants (Type L, M, H)
+In the AI4I 2020 synthetic profile, machines are categorized into Low (L),
+Medium (M), and High (H) quality variants reflecting differing design margins
+and operating duty profiles.
+Suggested engineer inspection checks:
+- Prioritize inspection of Type L units when multiple machines share similar
+  torque and tool-wear readings, as historical synthetic failure rates are
+  higher in lower-tier duty variants.
+- Never skip inspection of Type M or Type H units solely due to quality tier
+  when predicted risk probability or multi-sensor anomaly scores are elevated.
+
+Section 6: Interpreting ML Risk Estimates vs. Anomaly Flags
+An ML failure-risk probability is a statistical estimate learned from historical
+sensor patterns, while an Isolation Forest anomaly score measures how unusual a
+combination of sensor readings is relative to normal historical operation.
+Suggested engineer triage guidance:
+- High ML risk + Anomaly flag: Highest investigation priority; verify sensors,
+  inspect thermal/torque/tool-wear conditions, and review recent process changes.
+- High ML risk without Anomaly flag: Readings may remain within normal single-
+  feature bounds while matching known failure combinations (e.g., high wear +
+  moderate-high torque). Schedule targeted inspection.
+- Anomaly flag with Low ML risk: Unusual operating regime (e.g., atypical RPM or
+  ambient shift) that does NOT confirm failure. Verify sensor calibration and
+  process setup rather than assuming imminent breakdown.

@@ -1,0 +1,821 @@
+{
+  "generated_at_utc": "2026-12-13T13:02:58.611249+00:00",
+  "dataset": {
+    "name": "AI4I 2020 Predictive Maintenance Dataset (Synthetic)",
+    "total_rows": 10000,
+    "train_rows": 8000,
+    "test_rows": 2000,
+    "train_positives": 271,
+    "test_positives": 68,
+    "eda_summary": {
+      "n_rows": 10000,
+      "n_columns": 14,
+      "missing_values": 0,
+      "duplicate_rows": 0,
+      "target_counts": {
+        "no_failure": 9661,
+        "failure": 339
+      },
+      "failure_rate": 0.0339,
+      "imbalance_ratio": 28.5,
+      "type_summary": {
+        "H": {
+          "count": 1003,
+          "failures": 21,
+          "failure_rate": 0.0209
+        },
+        "L": {
+          "count": 6000,
+          "failures": 235,
+          "failure_rate": 0.0392
+        },
+        "M": {
+          "count": 2997,
+          "failures": 83,
+          "failure_rate": 0.0277
+        }
+      },
+      "sensor_stats_overall": {
+        "Air temperature [K]": {
+          "count": 10000.0,
+          "mean": 300.0049,
+          "std": 2.0003,
+          "min": 295.3,
+          "median": 300.1,
+          "max": 304.5
+        },
+        "Process temperature [K]": {
+          "count": 10000.0,
+          "mean": 310.0056,
+          "std": 1.4837,
+          "min": 305.7,
+          "median": 310.1,
+          "max": 313.8
+        },
+        "Rotational speed [rpm]": {
+          "count": 10000.0,
+          "mean": 1538.7761,
+          "std": 179.2841,
+          "min": 1168.0,
+          "median": 1503.0,
+          "max": 2886.0
+        },
+        "Torque [Nm]": {
+          "count": 10000.0,
+          "mean": 39.9869,
+          "std": 9.9689,
+          "min": 3.8,
+          "median": 40.1,
+          "max": 76.6
+        },
+        "Tool wear [min]": {
+          "count": 10000.0,
+          "mean": 107.951,
+          "std": 63.6541,
+          "min": 0.0,
+          "median": 108.0,
+          "max": 253.0
+        }
+      },
+      "sensor_means_by_failure": {
+        "0": {
+          "Air temperature [K]": 299.974,
+          "Process temperature [K]": 309.9956,
+          "Rotational speed [rpm]": 1540.26,
+          "Torque [Nm]": 39.6297,
+          "Tool wear [min]": 106.6937
+        },
+        "1": {
+          "Air temperature [K]": 300.8864,
+          "Process temperature [K]": 310.2903,
+          "Rotational speed [rpm]": 1496.4867,
+          "Torque [Nm]": 50.1681,
+          "Tool wear [min]": 143.7817
+        }
+      },
+      "target_correlations": {
+        "Air temperature [K]": 0.0826,
+        "Process temperature [K]": 0.0359,
+        "Rotational speed [rpm]": -0.0442,
+        "Torque [Nm]": 0.1913,
+        "Tool wear [min]": 0.1054
+      },
+      "failure_mode_counts_eda_only": {
+        "TWF": 46,
+        "HDF": 115,
+        "PWF": 95,
+        "OSF": 98,
+        "RNF": 19
+      },
+      "failures_without_mode_flag": 9,
+      "non_failures_with_mode_flag": 18
+    }
+  },
+  "cv_comparison": [
+    {
+      "model": "random_forest",
+      "cv_precision_mean": 0.9383,
+      "cv_precision_std": 0.0165,
+      "cv_recall_mean": 0.786,
+      "cv_recall_std": 0.0446,
+      "cv_f1_mean": 0.8548,
+      "cv_f1_std": 0.0284,
+      "cv_roc_auc_mean": 0.9801,
+      "cv_roc_auc_std": 0.0123,
+      "cv_pr_auc_mean": 0.8892,
+      "cv_pr_auc_std": 0.0244
+    },
+    {
+      "model": "xgboost",
+      "cv_precision_mean": 0.8318,
+      "cv_precision_std": 0.0361,
+      "cv_recall_mean": 0.8302,
+      "cv_recall_std": 0.036,
+      "cv_f1_mean": 0.8303,
+      "cv_f1_std": 0.026,
+      "cv_roc_auc_mean": 0.9788,
+      "cv_roc_auc_std": 0.0104,
+      "cv_pr_auc_mean": 0.8764,
+      "cv_pr_auc_std": 0.0222
+    },
+    {
+      "model": "logistic_regression",
+      "cv_precision_mean": 0.1609,
+      "cv_precision_std": 0.0067,
+      "cv_recall_mean": 0.8378,
+      "cv_recall_std": 0.0483,
+      "cv_f1_mean": 0.2698,
+      "cv_f1_std": 0.0101,
+      "cv_roc_auc_mean": 0.9232,
+      "cv_roc_auc_std": 0.0134,
+      "cv_pr_auc_mean": 0.4444,
+      "cv_pr_auc_std": 0.04
+    }
+  ],
+  "test_comparison_default_0_50": [
+    {
+      "model": "xgboost",
+      "threshold": 0.5,
+      "precision": 0.8485,
+      "recall": 0.8235,
+      "f1": 0.8358,
+      "roc_auc": 0.9836,
+      "pr_auc": 0.8878,
+      "tp": 56,
+      "fp": 10,
+      "fn": 12,
+      "tn": 1922
+    },
+    {
+      "model": "random_forest",
+      "threshold": 0.5,
+      "precision": 0.9298,
+      "recall": 0.7794,
+      "f1": 0.848,
+      "roc_auc": 0.9797,
+      "pr_auc": 0.8692,
+      "tp": 53,
+      "fp": 4,
+      "fn": 15,
+      "tn": 1928
+    },
+    {
+      "model": "logistic_regression",
+      "threshold": 0.5,
+      "precision": 0.1824,
+      "recall": 0.8824,
+      "f1": 0.3023,
+      "roc_auc": 0.9385,
+      "pr_auc": 0.4178,
+      "tp": 60,
+      "fp": 269,
+      "fn": 8,
+      "tn": 1663
+    }
+  ],
+  "test_comparison_tuned_threshold": [
+    {
+      "model": "xgboost",
+      "threshold": 0.25,
+      "precision": 0.6591,
+      "recall": 0.8529,
+      "f1": 0.7436,
+      "roc_auc": 0.9836,
+      "pr_auc": 0.8878,
+      "tp": 58,
+      "fp": 30,
+      "fn": 10,
+      "tn": 1902
+    },
+    {
+      "model": "random_forest",
+      "threshold": 0.3,
+      "precision": 0.7284,
+      "recall": 0.8676,
+      "f1": 0.7919,
+      "roc_auc": 0.9797,
+      "pr_auc": 0.8692,
+      "tp": 59,
+      "fp": 22,
+      "fn": 9,
+      "tn": 1910
+    },
+    {
+      "model": "logistic_regression",
+      "threshold": 0.6,
+      "precision": 0.2253,
+      "recall": 0.8382,
+      "f1": 0.3551,
+      "roc_auc": 0.9385,
+      "pr_auc": 0.4178,
+      "tp": 57,
+      "fp": 196,
+      "fn": 11,
+      "tn": 1736
+    }
+  ],
+  "detailed_test_default": {
+    "logistic_regression": {
+      "threshold": 0.5,
+      "precision": 0.182370820668693,
+      "recall": 0.8823529411764706,
+      "f1": 0.3022670025188917,
+      "roc_auc": 0.9384743027645842,
+      "pr_auc": 0.41784141303939365,
+      "confusion_matrix": {
+        "tn": 1663,
+        "fp": 269,
+        "fn": 8,
+        "tp": 60
+      },
+      "classification_report": {
+        "0": {
+          "precision": 0.995212447636146,
+          "recall": 0.8607660455486542,
+          "f1-score": 0.9231196225367749,
+          "support": 1932.0
+        },
+        "1": {
+          "precision": 0.182370820668693,
+          "recall": 0.8823529411764706,
+          "f1-score": 0.3022670025188917,
+          "support": 68.0
+        },
+        "accuracy": 0.8615,
+        "macro avg": {
+          "precision": 0.5887916341524195,
+          "recall": 0.8715594933625623,
+          "f1-score": 0.6126933125278333,
+          "support": 2000.0
+        },
+        "weighted avg": {
+          "precision": 0.9675758323192526,
+          "recall": 0.8615,
+          "f1-score": 0.9020106334561668,
+          "support": 2000.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n           0       1.00      0.86      0.92      1932\n           1       0.18      0.88      0.30        68\n\n    accuracy                           0.86      2000\n   macro avg       0.59      0.87      0.61      2000\nweighted avg       0.97      0.86      0.90      2000\n"
+    },
+    "random_forest": {
+      "threshold": 0.5,
+      "precision": 0.9298245614035088,
+      "recall": 0.7794117647058824,
+      "f1": 0.848,
+      "roc_auc": 0.9797147119717453,
+      "pr_auc": 0.8691716067783373,
+      "confusion_matrix": {
+        "tn": 1928,
+        "fp": 4,
+        "fn": 15,
+        "tp": 53
+      },
+      "classification_report": {
+        "0": {
+          "precision": 0.9922799794132784,
+          "recall": 0.9979296066252588,
+          "f1-score": 0.9950967741935484,
+          "support": 1932.0
+        },
+        "1": {
+          "precision": 0.9298245614035088,
+          "recall": 0.7794117647058824,
+          "f1-score": 0.848,
+          "support": 68.0
+        },
+        "accuracy": 0.9905,
+        "macro avg": {
+          "precision": 0.9610522704083936,
+          "recall": 0.8886706856655706,
+          "f1-score": 0.9215483870967742,
+          "support": 2000.0
+        },
+        "weighted avg": {
+          "precision": 0.9901564952009463,
+          "recall": 0.9905,
+          "f1-score": 0.9900954838709677,
+          "support": 2000.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n           0       0.99      1.00      1.00      1932\n           1       0.93      0.78      0.85        68\n\n    accuracy                           0.99      2000\n   macro avg       0.96      0.89      0.92      2000\nweighted avg       0.99      0.99      0.99      2000\n"
+    },
+    "xgboost": {
+      "threshold": 0.5,
+      "precision": 0.8484848484848485,
+      "recall": 0.8235294117647058,
+      "f1": 0.835820895522388,
+      "roc_auc": 0.9836347582511267,
+      "pr_auc": 0.8878192860876916,
+      "confusion_matrix": {
+        "tn": 1922,
+        "fp": 10,
+        "fn": 12,
+        "tp": 56
+      },
+      "classification_report": {
+        "0": {
+          "precision": 0.9937952430196484,
+          "recall": 0.994824016563147,
+          "f1-score": 0.9943093636833937,
+          "support": 1932.0
+        },
+        "1": {
+          "precision": 0.8484848484848485,
+          "recall": 0.8235294117647058,
+          "f1-score": 0.835820895522388,
+          "support": 68.0
+        },
+        "accuracy": 0.989,
+        "macro avg": {
+          "precision": 0.9211400457522485,
+          "recall": 0.9091767141639264,
+          "f1-score": 0.9150651296028909,
+          "support": 2000.0
+        },
+        "weighted avg": {
+          "precision": 0.9888546896054652,
+          "recall": 0.989,
+          "f1-score": 0.9889207557659195,
+          "support": 2000.0
+        }
+      },
+      "classification_report_text": "              precision    recall  f1-score   support\n\n           0       0.99      0.99      0.99      1932\n           1       0.85      0.82      0.84        68\n\n    accuracy                           0.99      2000\n   macro avg       0.92      0.91      0.92      2000\nweighted avg       0.99      0.99      0.99      2000\n"
+    }
+  },
+  "threshold_analysis": {
+    "logistic_regression": {
+      "selected_threshold": 0.6,
+      "min_precision_constraint": 0.7,
+      "cv_metrics_at_selected": {
+        "threshold": 0.6,
+        "precision": 0.197,
+        "recall": 0.7786,
+        "f1": 0.3145
+      },
+      "threshold_sweep_cv": [
+        {
+          "threshold": 0.2,
+          "precision": 0.0835,
+          "recall": 0.9446,
+          "f1": 0.1534
+        },
+        {
+          "threshold": 0.25,
+          "precision": 0.096,
+          "recall": 0.9373,
+          "f1": 0.1742
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.1074,
+          "recall": 0.9262,
+          "f1": 0.1925
+        },
+        {
+          "threshold": 0.35,
+          "precision": 0.1188,
+          "recall": 0.9077,
+          "f1": 0.2102
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.1328,
+          "recall": 0.8893,
+          "f1": 0.2311
+        },
+        {
+          "threshold": 0.45,
+          "precision": 0.1479,
+          "recall": 0.8672,
+          "f1": 0.2527
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.1607,
+          "recall": 0.8376,
+          "f1": 0.2696
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.197,
+          "recall": 0.7786,
+          "f1": 0.3145
+        }
+      ],
+      "test_metrics_at_selected": {
+        "threshold": 0.6,
+        "precision": 0.22529644268774704,
+        "recall": 0.8382352941176471,
+        "f1": 0.35514018691588783,
+        "roc_auc": 0.9384743027645842,
+        "pr_auc": 0.41784141303939365,
+        "confusion_matrix": {
+          "tn": 1736,
+          "fp": 196,
+          "fn": 11,
+          "tp": 57
+        },
+        "classification_report": {
+          "0": {
+            "precision": 0.9937034917000572,
+            "recall": 0.8985507246376812,
+            "f1-score": 0.9437347105191628,
+            "support": 1932.0
+          },
+          "1": {
+            "precision": 0.22529644268774704,
+            "recall": 0.8382352941176471,
+            "f1-score": 0.35514018691588783,
+            "support": 68.0
+          },
+          "accuracy": 0.8965,
+          "macro avg": {
+            "precision": 0.6094999671939021,
+            "recall": 0.8683930093776642,
+            "f1-score": 0.6494374487175253,
+            "support": 2000.0
+          },
+          "weighted avg": {
+            "precision": 0.9675776520336387,
+            "recall": 0.8965,
+            "f1-score": 0.9237224967166515,
+            "support": 2000.0
+          }
+        },
+        "classification_report_text": "              precision    recall  f1-score   support\n\n           0       0.99      0.90      0.94      1932\n           1       0.23      0.84      0.36        68\n\n    accuracy                           0.90      2000\n   macro avg       0.61      0.87      0.65      2000\nweighted avg       0.97      0.90      0.92      2000\n"
+      }
+    },
+    "random_forest": {
+      "selected_threshold": 0.3,
+      "min_precision_constraint": 0.7,
+      "cv_metrics_at_selected": {
+        "threshold": 0.3,
+        "precision": 0.771,
+        "recall": 0.845,
+        "f1": 0.8063
+      },
+      "threshold_sweep_cv": [
+        {
+          "threshold": 0.2,
+          "precision": 0.5835,
+          "recall": 0.8635,
+          "f1": 0.6964
+        },
+        {
+          "threshold": 0.25,
+          "precision": 0.6886,
+          "recall": 0.8487,
+          "f1": 0.7603
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.771,
+          "recall": 0.845,
+          "f1": 0.8063
+        },
+        {
+          "threshold": 0.35,
+          "precision": 0.8346,
+          "recall": 0.8376,
+          "f1": 0.8361
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.8889,
+          "recall": 0.8266,
+          "f1": 0.8566
+        },
+        {
+          "threshold": 0.45,
+          "precision": 0.9205,
+          "recall": 0.8118,
+          "f1": 0.8627
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.9383,
+          "recall": 0.786,
+          "f1": 0.8554
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.9655,
+          "recall": 0.7232,
+          "f1": 0.827
+        }
+      ],
+      "test_metrics_at_selected": {
+        "threshold": 0.3,
+        "precision": 0.7283950617283951,
+        "recall": 0.8676470588235294,
+        "f1": 0.7919463087248322,
+        "roc_auc": 0.9797147119717453,
+        "pr_auc": 0.8691716067783373,
+        "confusion_matrix": {
+          "tn": 1910,
+          "fp": 22,
+          "fn": 9,
+          "tp": 59
+        },
+        "classification_report": {
+          "0": {
+            "precision": 0.9953100573215217,
+            "recall": 0.9886128364389234,
+            "f1-score": 0.9919501428200468,
+            "support": 1932.0
+          },
+          "1": {
+            "precision": 0.7283950617283951,
+            "recall": 0.8676470588235294,
+            "f1-score": 0.7919463087248322,
+            "support": 68.0
+          },
+          "accuracy": 0.9845,
+          "macro avg": {
+            "precision": 0.8618525595249584,
+            "recall": 0.9281299476312264,
+            "f1-score": 0.8919482257724395,
+            "support": 2000.0
+          },
+          "weighted avg": {
+            "precision": 0.9862349474713554,
+            "recall": 0.9845,
+            "f1-score": 0.9851500124608096,
+            "support": 2000.0
+          }
+        },
+        "classification_report_text": "              precision    recall  f1-score   support\n\n           0       1.00      0.99      0.99      1932\n           1       0.73      0.87      0.79        68\n\n    accuracy                           0.98      2000\n   macro avg       0.86      0.93      0.89      2000\nweighted avg       0.99      0.98      0.99      2000\n"
+      }
+    },
+    "xgboost": {
+      "selected_threshold": 0.25,
+      "min_precision_constraint": 0.7,
+      "cv_metrics_at_selected": {
+        "threshold": 0.25,
+        "precision": 0.7003,
+        "recall": 0.845,
+        "f1": 0.7659
+      },
+      "threshold_sweep_cv": [
+        {
+          "threshold": 0.2,
+          "precision": 0.6628,
+          "recall": 0.8487,
+          "f1": 0.7443
+        },
+        {
+          "threshold": 0.25,
+          "precision": 0.7003,
+          "recall": 0.845,
+          "f1": 0.7659
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.7238,
+          "recall": 0.8413,
+          "f1": 0.7782
+        },
+        {
+          "threshold": 0.35,
+          "precision": 0.7575,
+          "recall": 0.8413,
+          "f1": 0.7972
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.7801,
+          "recall": 0.8376,
+          "f1": 0.8078
+        },
+        {
+          "threshold": 0.45,
+          "precision": 0.8014,
+          "recall": 0.8339,
+          "f1": 0.8174
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.8303,
+          "recall": 0.8303,
+          "f1": 0.8303
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.8687,
+          "recall": 0.8303,
+          "f1": 0.8491
+        }
+      ],
+      "test_metrics_at_selected": {
+        "threshold": 0.25,
+        "precision": 0.6590909090909091,
+        "recall": 0.8529411764705882,
+        "f1": 0.7435897435897436,
+        "roc_auc": 0.9836347582511267,
+        "pr_auc": 0.8878192860876916,
+        "confusion_matrix": {
+          "tn": 1902,
+          "fp": 30,
+          "fn": 10,
+          "tp": 58
+        },
+        "classification_report": {
+          "0": {
+            "precision": 0.9947698744769874,
+            "recall": 0.984472049689441,
+            "f1-score": 0.9895941727367326,
+            "support": 1932.0
+          },
+          "1": {
+            "precision": 0.6590909090909091,
+            "recall": 0.8529411764705882,
+            "f1-score": 0.7435897435897436,
+            "support": 68.0
+          },
+          "accuracy": 0.98,
+          "macro avg": {
+            "precision": 0.8269303917839482,
+            "recall": 0.9187066130800146,
+            "f1-score": 0.8665919581632381,
+            "support": 2000.0
+          },
+          "weighted avg": {
+            "precision": 0.9833567896538606,
+            "recall": 0.98,
+            "f1-score": 0.9812300221457348,
+            "support": 2000.0
+          }
+        },
+        "classification_report_text": "              precision    recall  f1-score   support\n\n           0       0.99      0.98      0.99      1932\n           1       0.66      0.85      0.74        68\n\n    accuracy                           0.98      2000\n   macro avg       0.83      0.92      0.87      2000\nweighted avg       0.98      0.98      0.98      2000\n"
+      }
+    }
+  },
+  "selected_model": {
+    "name": "xgboost",
+    "operating_threshold": 0.25,
+    "rationale": "Selected 'xgboost' based on held-out test evidence: highest PR-AUC (0.8878), ROC-AUC (0.9836), with tuned-threshold (0.25) Recall=0.8529, Precision=0.6591, and F1=0.7436.",
+    "fp_fn_context": "In manufacturing predictive maintenance, False Negatives (missed failures) carry high operational cost: an unpredicted breakdown can cause unplanned line downtime, secondary mechanical damage, scrap, and safety risks. False Positives (false alarms) incur planned inspection labor and brief scheduled checks, which are typically far less costly than unexpected breakdowns\u2014though excessive false alarms cause alert fatigue. Consequently, evaluation prioritizes Recall and PR-AUC alongside Precision."
+  },
+  "permutation_importance": [
+    {
+      "feature": "Rotational speed [rpm]",
+      "importance_mean": 0.330723,
+      "importance_std": 0.037732
+    },
+    {
+      "feature": "temp_diff_k",
+      "importance_mean": 0.268147,
+      "importance_std": 0.027021
+    },
+    {
+      "feature": "tool_wear_torque_product",
+      "importance_mean": 0.146539,
+      "importance_std": 0.009213
+    },
+    {
+      "feature": "power_w",
+      "importance_mean": 0.135641,
+      "importance_std": 0.010117
+    },
+    {
+      "feature": "Tool wear [min]",
+      "importance_mean": 0.049979,
+      "importance_std": 0.005139
+    },
+    {
+      "feature": "torque_speed_ratio",
+      "importance_mean": 0.025041,
+      "importance_std": 0.006373
+    },
+    {
+      "feature": "Type_L",
+      "importance_mean": 0.02362,
+      "importance_std": 0.012977
+    },
+    {
+      "feature": "Torque [Nm]",
+      "importance_mean": 0.02018,
+      "importance_std": 0.004416
+    },
+    {
+      "feature": "Air temperature [K]",
+      "importance_mean": 0.0092,
+      "importance_std": 0.005395
+    },
+    {
+      "feature": "Type_M",
+      "importance_mean": -9.1e-05,
+      "importance_std": 0.002829
+    },
+    {
+      "feature": "Type_H",
+      "importance_mean": -0.000473,
+      "importance_std": 0.00081
+    },
+    {
+      "feature": "Process temperature [K]",
+      "importance_mean": -0.004271,
+      "importance_std": 0.004966
+    }
+  ],
+  "model_limitations": [
+    "AI4I 2020 is a synthetic benchmark dataset; sensor thresholds may differ from real factory equipment.",
+    "Permutation importance and local sensitivity quantify model reliance, not physical root-cause causality.",
+    "Engineered features (e.g., power_w and torque_speed_ratio) are correlated with raw sensors (Torque, RPM), so importance can split across correlated features.",
+    "Predicted failure probabilities are statistical estimates from historical patterns, not deterministic failure guarantees.",
+    "Post-failure diagnostic flags (TWF, HDF, PWF, OSF, RNF) are excluded during training and inference, so the model does not classify specific failure subtypes."
+  ],
+  "anomaly_summary": {
+    "contamination": 0.05,
+    "test_set": {
+      "total_records": 2000,
+      "anomalies_flagged": 99,
+      "anomaly_rate": 0.0495,
+      "actual_failures": 68,
+      "anomalies_with_confirmed_failure": 26,
+      "anomalies_without_failure": 73,
+      "failures_not_flagged_as_anomaly": 42,
+      "precision_of_anomaly_flag_for_failure": 0.2626,
+      "note": "An anomaly flag indicates statistically unusual multi-sensor operating behaviour compared with historical training data. It is NOT a confirmed failure and does not automatically mean the machine will fail; conversely, failures can occur without triggering an anomaly flag."
+    },
+    "full_dataset": {
+      "total_records": 10000,
+      "anomalies_flagged": 499,
+      "anomaly_rate": 0.0499,
+      "actual_failures": 339,
+      "anomalies_with_confirmed_failure": 130,
+      "anomalies_without_failure": 369,
+      "failures_not_flagged_as_anomaly": 209,
+      "precision_of_anomaly_flag_for_failure": 0.2605,
+      "note": "An anomaly flag indicates statistically unusual multi-sensor operating behaviour compared with historical training data. It is NOT a confirmed failure and does not automatically mean the machine will fail; conversely, failures can occur without triggering an anomaly flag."
+    },
+    "disclaimer": "An anomaly flag indicates statistically unusual multi-sensor operating behaviour compared with historical training data. It is NOT a confirmed failure and does not automatically mean the machine will fail; conversely, failures can occur without triggering an anomaly flag."
+  },
+  "training_baselines": {
+    "medians": {
+      "Air temperature [K]": 300.1,
+      "Process temperature [K]": 310.1,
+      "Rotational speed [rpm]": 1503.0,
+      "Torque [Nm]": 40.1,
+      "Tool wear [min]": 107.0,
+      "Type": "L"
+    },
+    "stats": {
+      "Air temperature [K]": {
+        "mean": 300.00545,
+        "std": 1.996719258558899,
+        "median": 300.1,
+        "min": 295.3,
+        "max": 304.5
+      },
+      "Process temperature [K]": {
+        "mean": 310.0060625,
+        "std": 1.4793392092734339,
+        "median": 310.1,
+        "min": 305.7,
+        "max": 313.8
+      },
+      "Rotational speed [rpm]": {
+        "mean": 1539.356875,
+        "std": 180.9716311061885,
+        "median": 1503.0,
+        "min": 1168.0,
+        "max": 2886.0
+      },
+      "Torque [Nm]": {
+        "mean": 40.0033625,
+        "std": 10.018919350089297,
+        "median": 40.1,
+        "min": 3.8,
+        "max": 76.6
+      },
+      "Tool wear [min]": {
+        "mean": 107.685,
+        "std": 63.608026419627265,
+        "median": 107.0,
+        "min": 0.0,
+        "max": 253.0
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+================================================================================
+ILLUSTRATIVE / SYNTHETIC SENSOR TRIAGE & INVESTIGATION CHECKLIST
+DISCLAIMER: Synthetic reference checklist for the MaintenAI demonstration.
+Not an OEM or manufacturer-certified procedure.
+================================================================================
+
+Section 1: Pre-Inspection Safety and Verification
+Before performing physical inspection on any flagged milling machine:
+- Follow plant Lockout/Tagout (LOTO) and personal protective equipment rules.
+- Confirm machine identifier (Product ID / UDI) and current operating shift log.
+- Verify live PLC/SCADA sensor readouts match the logged telemetry values to
+  rule out transient telemetry dropouts or miscalibrated probes.
+
+Section 2: Prioritizing Investigation Queues
+When multiple machines are flagged during a shift, engineers should rank triage
+using both predicted failure probability and operational impact:
+- Tier 1 (Immediate Triage): Machines exceeding the high-risk operating threshold
+  with multiple elevated physical stress indicators (e.g., high torque-wear
+  product or low thermal gradient) and/or concurrent anomaly flags.
+- Tier 2 (Scheduled Shift Check): Medium-risk machines or isolated anomaly
+  flags showing unusual operating combinations without high failure probability.
+- Tier 3 (Routine Monitoring): Low-risk, non-anomalous machines continuing under
+  standard preventive maintenance schedules.
+
+Section 3: Documentation of Findings
+Record all physical inspection outcomes—whether a fault was confirmed, a sensor
+was recalibrated, or no defect was found—in the CMMS work order log. Recording
+false-alarm outcomes helps future model recalibration and threshold tuning.
